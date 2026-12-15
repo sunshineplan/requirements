@@ -3,7 +3,7 @@ module requirements
 go 1.26.10
 
 require (
-	github.com/gin-contrib/sessions v1.1.4
+	github.com/gin-contrib/sessions v1.1.5
 	github.com/gin-gonic/gin v1.12.0
 	github.com/sunshineplan/password v1.0.9
 	github.com/sunshineplan/service v1.0.26
