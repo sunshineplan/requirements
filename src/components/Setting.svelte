@@ -159,7 +159,7 @@
     <h3>设置</h3>
   </header>
   {#await promise then _}
-    <div class="row g-3" class:was-validated={validated}>
+    <div class={["row", "g-3", { "was-validated": validated }]}>
       <div class="col-md-6 col-sm-12 mt-0">
         <Textarea
           id="fields"

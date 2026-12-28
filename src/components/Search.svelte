@@ -39,8 +39,7 @@
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <div
     bind:this={tune}
-    class="icon tune"
-    class:show={showOption}
+    class={["icon", "tune", { show: showOption }]}
     style:color={requirements.search.field || requirements.search.filter.length
       ? "#1a73e8"
       : ""}

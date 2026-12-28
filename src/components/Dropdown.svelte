@@ -40,7 +40,7 @@
   >
     {requirements.fields.name(field)}
   </button>
-  <ul class="dropdown-menu" class:show>
+  <ul class={['dropdown-menu', { show }]}>
     <li>
       <div class="form-check form-check-reverse">
         <input

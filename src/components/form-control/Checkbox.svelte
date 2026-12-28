@@ -31,14 +31,13 @@
       <div class="form-check form-check-inline">
         <input
           type="checkbox"
-          class="form-check-input"
-          class:invalid
+          class={['form-check-input', { invalid }]}
           id={id + index}
           bind:group={value}
           value={v}
           {disabled}
         />
-        <label class="form-check-label" class:invalid for={id + index}>
+        <label class={['form-check-label', { invalid }]} for={id + index}>
           {v}
         </label>
       </div>
@@ -51,7 +50,7 @@
   {/if}
 </div>
 {#if required}
-  <div class="invalid-feedback" class:invalid>必选字段</div>
+  <div class={['invalid-feedback', { invalid }]}>必选字段</div>
 {/if}
 
 <style>
