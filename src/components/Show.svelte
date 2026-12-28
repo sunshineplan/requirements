@@ -70,12 +70,15 @@
         {#each requirements.fields.columns() as field (field.key)}
           {#if field.size}
             <th
-              class="sortable {requirements.search.sort == field.key
-                ? requirements.search.desc
-                  ? 'desc'
-                  : 'asc'
-                : 'default'}"
-              class:auto={field.size == -1}
+              class={[
+                "sortable",
+                requirements.search.sort == field.key
+                  ? requirements.search.desc
+                    ? "desc"
+                    : "asc"
+                  : "default",
+                { auto: field.size == -1 },
+              ]}
               style:width={field.size > 0 ? `${field.size}rem` : ""}
               onclick={() => {
                 const before = requirements.search.sort;

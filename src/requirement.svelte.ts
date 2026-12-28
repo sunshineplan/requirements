@@ -105,7 +105,7 @@ class Requirements {
   requirements = $state.raw<ExtendedRequirement[]>([])
   search = $state<Search>({ search: '', field: '', sort: '', desc: true, filter: [] })
   scrollTop = $state(0)
-  #timer = 0
+  #timer: ReturnType<typeof setTimeout> | undefined
   #controller = new AbortController()
   results = $derived.by(() => {
     let array: ExtendedRequirement[] = []
@@ -355,7 +355,7 @@ class Requirements {
     poll()
   }
   abort() {
-    clearTimeout(this.#timer)
+    if (this.#timer) clearTimeout(this.#timer)
     this.#controller.abort()
   }
 }

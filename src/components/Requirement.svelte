@@ -175,7 +175,7 @@
     {/if}
   </header>
   {#await promise then _}
-    <div class="row g-3" class:was-validated={validated}>
+    <div class={["row", "g-3", { "was-validated": validated }]}>
       <div class="col-md-8 col-sm-12">
         <Textarea
           id="title"
@@ -303,13 +303,13 @@
       {/if}
       <div class="w-100 m-0"></div>
       {#each requirements.fields.custom as field (field.key)}
-        {@const type = field.type || "input"}
-        {@const props = {
+        {const type = $derived(field.type || "input")}
+        {const props = $derived({
           id: field.key,
           required: field.required,
           disabled: requirements.mode == "view",
           label: field.name || field.key,
-        }}
+        })}
         {#if type == "checkbox"}
           <div class="col-md-6">
             <Checkbox
